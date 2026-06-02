@@ -1,0 +1,2 @@
+.env  rm -r --cached node_modules
+.env  rm -r --cached node_modules

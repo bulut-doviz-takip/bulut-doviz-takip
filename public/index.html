@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulut Döviz Takip</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav>
+    <div class="logo">☁️ Bulut Döviz</div>
+
+    <div class="nav-links">
+      <a href="#cevirici">Çevirici</a>
+      <a href="#favoriler">Favoriler</a>
+      <a href="#kurlar">Kurlar</a>
+      <a href="#hakkinda">Hakkında</a>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <span class="badge">API + MongoDB Atlas Destekli Bulut Projesi</span>
+
+    <h1>Canlı Döviz Takip Platformu</h1>
+
+    <p>
+      Güncel döviz verilerini API üzerinden alan,
+      favori dövizleri MongoDB Atlas bulut veritabanında saklayan
+      modern döviz takip sistemi.
+    </p>
+  </div>
+</header>
+
+<main>
+
+  <!-- İSTATİSTİKLER -->
+  <section class="stats">
+
+    <div class="stat-card">
+      <h3>Temel Para Birimi</h3>
+      <p id="baseCurrency">Yükleniyor...</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Son Güncelleme</h3>
+      <p id="updatedTime">Yükleniyor...</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Bulut Durumu</h3>
+      <p class="active">MongoDB Aktif</p>
+    </div>
+
+  </section>
+
+  <!-- DÖVİZ ÇEVİRİCİ -->
+  <section id="cevirici" class="converter">
+
+    <h2>💱 Döviz Çevirici</h2>
+
+    <div class="converter-box">
+
+      <input
+        type="number"
+        id="amount"
+        value="1"
+        min="0"
+      >
+
+      <select id="fromCurrency">
+        <option>USD</option>
+        <option>EUR</option>
+        <option>TRY</option>
+        <option>GBP</option>
+        <option>JPY</option>
+      </select>
+
+      <span class="arrow">→</span>
+
+      <select id="toCurrency">
+        <option>TRY</option>
+        <option>USD</option>
+        <option>EUR</option>
+        <option>GBP</option>
+        <option>JPY</option>
+      </select>
+
+      <button onclick="convertCurrency()">
+        Çevir
+      </button>
+
+    </div>
+
+    <div id="convertResult" class="result"></div>
+
+  </section>
+
+  <!-- FAVORİLER -->
+  <section id="favoriler" class="favorites-section">
+
+    <div class="section-title">
+
+      <h2>
+        ⭐ Bulut Üzerinde Saklanan Favori Dövizler
+      </h2>
+
+      <span class="cloud-badge">
+        ☁️ MongoDB Atlas Bulut Kaydı
+      </span>
+
+    </div>
+
+    <div id="favoritesContainer" class="favorites-grid"></div>
+
+  </section>
+
+  <!-- KURLAR -->
+  <section id="kurlar" class="rates-section">
+
+    <div class="section-title">
+
+      <h2>📈 Popüler Döviz Kurları</h2>
+
+      <select
+        id="baseSelect"
+        onchange="loadRates()"
+      >
+        <option value="USD">USD Bazlı</option>
+        <option value="EUR">EUR Bazlı</option>
+        <option value="TRY">TRY Bazlı</option>
+        <option value="GBP">GBP Bazlı</option>
+      </select>
+
+    </div>
+
+    <div
+      id="ratesContainer"
+      class="rates-grid"
+    ></div>
+
+  </section>
+
+  <!-- HAKKINDA -->
+  <section id="hakkinda" class="about">
+
+    <h2>📖 Döviz Piyasası Hakkında</h2>
+
+    <p>
+      Döviz piyasası, farklı ülkelere ait para birimlerinin
+      alınıp satıldığı dünyanın en büyük finansal piyasalarından biridir.
+      Dolar (USD), Euro (EUR), Sterlin (GBP) ve Japon Yeni (JPY)
+      küresel ekonomide önemli rol oynayan para birimleridir.
+    </p>
+
+    <p style="margin-top:15px;">
+      Döviz kurları; merkez bankalarının kararları,
+      enflasyon oranları, ekonomik gelişmeler ve uluslararası
+      piyasalardaki arz-talep dengelerine göre sürekli değişmektedir.
+      Güncel kurların takip edilmesi yatırım, ticaret ve seyahat
+      planlamalarında önemli avantaj sağlar.
+    </p>
+
+    <p style="margin-top:15px;">
+      Bu sistem sayesinde kullanıcılar güncel döviz verilerine erişebilir,
+      para birimleri arasında dönüşüm yapabilir ve favori dövizlerini
+      MongoDB Atlas bulut veritabanında güvenli şekilde saklayabilir.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    © 2026 Bulut Döviz Takip |
+    Altınoluk Meslek Yüksekokulu
+  </p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
